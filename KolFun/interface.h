@@ -1,39 +1,24 @@
 #ifndef INTERFACE_H_INCLUDED
 #define INTERFACE_H_INCLUDED
-#include "MLL-01/header/krs.h"
-#include "MLL-01/header/mahasiswa.h"
-#include "BST/header/nilaiBST.h"
+#include <iostream>
+#include <cstdlib>
+#include "MLL-02/header/kreator_103012500063.h"
+using namespace std;
 
-void menu(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu utama ditampilkan dan pilihan pengguna diproses */
+void menu(ListKreator &LK, ListBrand &LB);
+/* I.S. list kreator dan list brand terdefinisi
+   F.S. menu utama ditampilkan dan pilihan pengguna diproses sampai memilih exit (0) */
 
-void menuFiturUmum(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu fitur umum ditampilkan dan pilihan pengguna diproses */
+void menuFiturUmum(ListKreator &LK, ListBrand &LB);
+/* I.S. list kreator dan list brand terdefinisi
+   F.S. fitur umum MLL (tambah, hapus, cari, tampil) diproses sampai pengguna kembali (0) */
 
-void menuFiturUmumKRS(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu KRS ditampilkan dan pilihan pengguna diproses */
+void menuFiturKhusus(ListKreator &LK, ListBrand &LB);
+/* I.S. list kreator dan list brand terdefinisi
+   F.S. menu fitur khusus ditampilkan (belum tersedia di progress minggu ini) */
 
-void menuFiturUmumMahasiswa(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu mahasiswa ditampilkan dan pilihan pengguna diproses */
-
-void menuFiturUmumMatakuliah(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu mata kuliah ditampilkan dan pilihan pengguna diproses */
-
-void menuFiturUmumNilai(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu nilai ditampilkan dan pilihan pengguna diproses */
-
-void menuFiturKhusus(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu fitur khusus ditampilkan dan pilihan pengguna diproses */
-
-void menuFiturBonus(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu fitur bonus ditampilkan dan pilihan pengguna diproses */
+void menuFiturBonus(ListKreator &LK, ListBrand &LB);
+/* I.S. list kreator dan list brand terdefinisi
+   F.S. menu fitur bonus ditampilkan (belum tersedia di progress minggu ini) */
 
 #endif // INTERFACE_H_INCLUDED

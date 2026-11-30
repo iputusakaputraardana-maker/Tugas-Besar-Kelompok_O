@@ -1,23 +1,17 @@
 #ifndef DUMMY_H_INCLUDED
 #define DUMMY_H_INCLUDED
-#include "MLL-01/header/krs.h"
-#include "MLL-01/header/mahasiswa.h"
-#include "BST/header/nilaiBST.h"
+#include "MLL-02/header/kreator_103012500063.h"
+using namespace std;
 
-void dummyMahasiswa(ListMahasiswa &LM);
-/* I.S. LM terdefinisi dan kosong
-   F.S. LM berisi minimal 5 data mahasiswa */
+oid dummyKreator(ListKreator &LK);
+/* I.S. list kreator sudah dibuat (kosong)
+   F.S. list kreator terisi 5 data kreator dummy */
 
-void dummyMatakuliah(ListMatakuliah &LMK);
-/* I.S. LMK terdefinisi dan kosong
-   F.S. LMK berisi minimal 5 data mata kuliah */
+void dummyBrand(ListBrand &LB);
+/* I.S. list brand sudah dibuat (kosong)
+   F.S. list brand terisi 5 data brand dummy */
 
-void dummyKRS(ListMahasiswa &LM, ListMatakuliah &LMK);
-/* I.S. LM berisi 5 mahasiswa dan LMK berisi 5 mata kuliah
-   F.S. daftar KRS pada elemen mahasiswa berisi minimal 10 relasi ke mata kuliah */
-
-void dummyNilai(BST &T);
-/* I.S. T terdefinisi dan kosong
-   F.S. T berisi minimal 10 data nilai akademik */
-
+void dummyKerjasama(ListKreator &LK, ListBrand &LB);
+/* I.S. list kreator dan list brand sudah terisi data dummy
+   F.S. 10 relasi kerja sama dummy terhubung antara kreator dan brand */
 #endif // DUMMY_H_INCLUDED

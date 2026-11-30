@@ -1,25 +1,20 @@
-#include <iostream>
 #include "interface.h"
 #include "dummy.h"
-
-using namespace std;
 
 int main()
 /* I.S. program mulai dijalankan
    F.S. data dummy dimuat dan menu utama dijalankan */
 {
-    ListMahasiswa LM = {};
-    ListMatakuliah LMK = {};
-    BST T = {};
+    ListKreator LK = {};
+    ListBrand LB = {};
 
-    CreateList(LM);
-    CreateList(LMK);
-    CreateBST(T);
+    createListKreator(LK);
+    createListBrand(LB);
 
-    dummyMahasiswa(LM);
-    dummyMatakuliah(LMK);
-    dummyKRS(LM, LMK);
-    dummyNilai(T);
+    dummyKreator(LK);
+    dummyBrand(LB);
+    dummyKerjasama(LK, LB);
 
-    menu(LM, LMK, T);
+    menu(LK, LB);
+    return 0;
 }
