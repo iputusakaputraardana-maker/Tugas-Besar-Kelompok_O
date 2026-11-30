@@ -3,7 +3,7 @@
 #include "MLL-02/header/kreator_103012500063.h"
 using namespace std;
 
-oid dummyKreator(ListKreator &LK);
+void dummyKreator(ListKreator &LK);
 /* I.S. list kreator sudah dibuat (kosong)
    F.S. list kreator terisi 5 data kreator dummy */
 

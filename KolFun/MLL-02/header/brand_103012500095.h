@@ -5,35 +5,39 @@
 #include <string>
 using namespace std;
 
+
 struct Brand {
     int idBrand;
     string namaBrand;
     string kategoriProduk;
-}
+};
 
+typedef Brand infotypeBrand;
 typedef struct elmBrand *adrBrand;
 
 struct elmBrand {
-    Brand info;
-    Kerjasama relasi;
+    infotypeBrand info;
     adrBrand next;
-}
+    adrBrand prev;
+};
 
-struct ListBrand{
+struct ListBrand {
     adrBrand first;
     adrBrand last;
-}
+};
 
-adrBrand alokasiBrand(Brand data);
-adrBrand findBrand(ListBrand L, string idBrand);
 void createListBrand(ListBrand &L);
-void dealokasiBrand(adrBrand &p);
-void insertFirstBrand(listBrand &L, adrBrand p);
-void insertLastBrand(ListBrand L, adrBrand);
-void insertAfterBrand(ListBrand &L, adrBrand prec, adrBrand p);
-void deleteFirstBrand(ListBrand &L, adrBrand &p);
-void deleteFirstLast(ListBrand &L, adrBrand &p);
-void deleteAfterBrand(ListBrand &L, adrBrand prec, adrBrand &p);
-void printInfoBrand(ListBrand L);
+bool isEmptyBrand(ListBrand L);
+adrBrand createElmBrand(infotypeBrand x);
+void insertFirstBrand(ListBrand &L, adrBrand P);
+void insertLastBrand(ListBrand &L, adrBrand P);
+void insertAfterBrand(ListBrand &L, adrBrand Prec, adrBrand P);
+void deleteFirstBrand(ListBrand &L, adrBrand &P);
+void deleteLastBrand(ListBrand &L, adrBrand &P);
+void deleteAfterBrand(ListBrand &L, adrBrand Prec, adrBrand &P);
+void deleteBrandById(ListBrand &L, int idBrand, adrBrand &P); 
+adrBrand findBrand(ListBrand L, int idBrand);
+int countBrand(ListBrand L);
+void showAllBrand(ListBrand L);
 
-#endif
+#endif // BRAND_H_INCLUDED
