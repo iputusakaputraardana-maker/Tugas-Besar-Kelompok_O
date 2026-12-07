@@ -1,24 +1,12 @@
-#ifndef INTERFACE_H_INCLUDED
-#define INTERFACE_H_INCLUDED
-#include <iostream>
-#include <cstdlib>
-#include "MLL-02/header/kreator_103012500063.h"
-using namespace std;
+#ifndef INTERFACE_H
+#define INTERFACE_H
 
-void menu(ListKreator &LK, ListBrand &LB);
-/* I.S. list kreator dan list brand terdefinisi
-   F.S. menu utama ditampilkan dan pilihan pengguna diproses sampai memilih exit (0) */
+#include "dummy.h"
 
-void menuFiturUmum(ListKreator &LK, ListBrand &LB);
-/* I.S. list kreator dan list brand terdefinisi
-   F.S. fitur umum MLL (tambah, hapus, cari, tampil) diproses sampai pengguna kembali (0) */
+void clearScreen();
+void menuUtama(ListKreator &LK, ListBrand &LB, ListKerjaSama &LR, BST &T);
+void menuMLL(ListKreator &LK, ListBrand &LB, ListKerjaSama &LR);
+void menuBST(BST &T);
+void menuKhususDanBonus(ListKreator &LK, ListBrand &LB, ListKerjaSama &LR, BST &T);
 
-void menuFiturKhusus(ListKreator &LK, ListBrand &LB);
-/* I.S. list kreator dan list brand terdefinisi
-   F.S. menu fitur khusus ditampilkan (belum tersedia di progress minggu ini) */
-
-void menuFiturBonus(ListKreator &LK, ListBrand &LB);
-/* I.S. list kreator dan list brand terdefinisi
-   F.S. menu fitur bonus ditampilkan (belum tersedia di progress minggu ini) */
-
-#endif // INTERFACE_H_INCLUDED
+#endif

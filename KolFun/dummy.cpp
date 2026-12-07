@@ -1,33 +1,43 @@
 #include "dummy.h"
 
-void dummyKreator(ListKreator &LK) {
-    // ---- Parent: Kreator (SLL) ----
-    insertLastKreator(LK, createElmKreator({1, "Rina Aulia",   "TikTok",    850000}));
-    insertLastKreator(LK, createElmKreator({2, "Doni Pratama", "YouTube",  1200000}));
-    insertLastKreator(LK, createElmKreator({3, "Salsa Putri",  "Instagram", 430000}));
-    insertLastKreator(LK, createElmKreator({4, "Bayu Saputra", "TikTok",    270000}));
-    insertLastKreator(LK, createElmKreator({5, "Maya Lestari", "YouTube",   640000}));
-}
+void loadDummyData(ListKreator &LK, ListBrand &LB, ListKerjaSama &LR, BST &T) {
+    /* I.S. LK, LB, LR, dan T terdefinisi dalam keadaan kosong
+       F.S. Mengisi data dummy awal (6 Kreator, 6 Brand, 11 Relasi, 6 Kampanye BST) */
+    
+    // 1. Data Parent: Kreator (6 data >= minimal 5)
+    insertLastKreator(LK, allocateKreator({"KR01", "Alya Putri", "TikTok", 850000}));
+    insertLastKreator(LK, allocateKreator({"KR02", "Bima Sakti", "YouTube", 1200000}));
+    insertLastKreator(LK, allocateKreator({"KR03", "Citra Kirana", "Instagram", 450000}));
+    insertLastKreator(LK, allocateKreator({"KR04", "Dimas Anggara", "TikTok", 620000}));
+    insertLastKreator(LK, allocateKreator({"KR05", "Eka Wijaya", "YouTube", 980000}));
+    insertLastKreator(LK, allocateKreator({"KR06", "Fani Rahma", "Instagram", 310000}));
 
-void dummyBrand(ListBrand &LB) {
-    // ---- Child: Brand (DLL) ----
-    insertLastBrand(LB, createElmBrand({101, "Wardah",    "Kosmetik"}));
-    insertLastBrand(LB, createElmBrand({102, "Gojek",     "Aplikasi"}));
-    insertLastBrand(LB, createElmBrand({103, "Indomie",   "Makanan"}));
-    insertLastBrand(LB, createElmBrand({104, "Erigo",     "Fashion"}));
-    insertLastBrand(LB, createElmBrand({105, "Tokopedia", "E-commerce"}));
-}
+    // 2. Data Child: Brand (6 data >= minimal 5)
+    insertLastBrand(LB, allocateBrand({"BR01", "GlowSkin ID", "Skincare"}));
+    insertLastBrand(LB, allocateBrand({"BR02", "TechNova", "Gadget"}));
+    insertLastBrand(LB, allocateBrand({"BR03", "Kopi Senja", "F&B"}));
+    insertLastBrand(LB, allocateBrand({"BR04", "UrbanWear", "Fashion"}));
+    insertLastBrand(LB, allocateBrand({"BR05", "FitLife", "Kesehatan"}));
+    insertLastBrand(LB, allocateBrand({"BR06", "GameZone", "Gaming"}));
 
-void dummyKerjasama(ListKreator &LK, ListBrand &LB) {
-    // ---- Relasi: Kerja Sama (DLL) ----  (idKreator, idBrand, info)
-    tambahKerjasama(LK, LB, 1, 101, {"01-01-2026", "31-12-2026", "Endorse"});
-    tambahKerjasama(LK, LB, 1, 102, {"15-02-2026", "15-08-2026", "Affiliate"});
-    tambahKerjasama(LK, LB, 2, 102, {"01-03-2026", "01-09-2026", "Ambassador"});
-    tambahKerjasama(LK, LB, 2, 103, {"10-01-2026", "10-07-2026", "Endorse"});
-    tambahKerjasama(LK, LB, 3, 101, {"01-04-2026", "30-09-2026", "Endorse"});
-    tambahKerjasama(LK, LB, 3, 104, {"20-05-2026", "20-11-2026", "Affiliate"});
-    tambahKerjasama(LK, LB, 4, 103, {"05-02-2026", "05-08-2026", "Endorse"});
-    tambahKerjasama(LK, LB, 4, 105, {"01-06-2026", "01-12-2026", "Affiliate"});
-    tambahKerjasama(LK, LB, 5, 105, {"01-03-2026", "01-09-2026", "Ambassador"});
-    tambahKerjasama(LK, LB, 5, 104, {"12-07-2026", "12-12-2026", "Endorse"});
+    // 3. Data Relasi: Kerja Sama (11 data >= minimal 10)
+    insertLastKerjaSama(LR, allocateKerjaSama(findKreator(LK, "KR01"), findBrand(LB, "BR01"), {"01-01-2026", "30-03-2026", "Exclusive Ambassador"}));
+    insertLastKerjaSama(LR, allocateKerjaSama(findKreator(LK, "KR01"), findBrand(LB, "BR04"), {"10-02-2026", "10-04-2026", "Paid Review"}));
+    insertLastKerjaSama(LR, allocateKerjaSama(findKreator(LK, "KR02"), findBrand(LB, "BR02"), {"05-01-2026", "05-06-2026", "Tech Unboxing"}));
+    insertLastKerjaSama(LR, allocateKerjaSama(findKreator(LK, "KR02"), findBrand(LB, "BR06"), {"15-02-2026", "15-05-2026", "Live Stream Sponsor"}));
+    insertLastKerjaSama(LR, allocateKerjaSama(findKreator(LK, "KR03"), findBrand(LB, "BR01"), {"01-03-2026", "30-05-2026", "Instagram Reels"}));
+    insertLastKerjaSama(LR, allocateKerjaSama(findKreator(LK, "KR03"), findBrand(LB, "BR03"), {"12-03-2026", "12-04-2026", "Store Visit"}));
+    insertLastKerjaSama(LR, allocateKerjaSama(findKreator(LK, "KR04"), findBrand(LB, "BR03"), {"20-01-2026", "20-03-2026", "TikTok Challenge"}));
+    insertLastKerjaSama(LR, allocateKerjaSama(findKreator(LK, "KR04"), findBrand(LB, "BR05"), {"01-04-2026", "30-06-2026", "Product Placement"}));
+    insertLastKerjaSama(LR, allocateKerjaSama(findKreator(LK, "KR05"), findBrand(LB, "BR02"), {"10-03-2026", "10-07-2026", "Dedicated Video"}));
+    insertLastKerjaSama(LR, allocateKerjaSama(findKreator(LK, "KR05"), findBrand(LB, "BR06"), {"18-03-2026", "18-06-2026", "Tournament Host"}));
+    insertLastKerjaSama(LR, allocateKerjaSama(findKreator(LK, "KR06"), findBrand(LB, "BR04"), {"05-04-2026", "05-05-2026", "Lookbook Photoshoot"}));
+
+    // 4. Data BST: Kampanye Endorsement (6 data dengan ID acak unik)
+    catatKampanyeEndorsement(T, LK, LB, LR, "KR01", "BR01", "Ramadhan Glow Up", 15000000, 250000, 22500);
+    catatKampanyeEndorsement(T, LK, LB, LR, "KR02", "BR02", "Review Laptop Ultra X", 25000000, 400000, 32000);
+    catatKampanyeEndorsement(T, LK, LB, LR, "KR03", "BR01", "Serum Pagi Cerah", 12000000, 150000, 18000);
+    catatKampanyeEndorsement(T, LK, LB, LR, "KR04", "BR03", "Ngopi Bareng Senja", 8000000, 300000, 15000);
+    catatKampanyeEndorsement(T, LK, LB, LR, "KR05", "BR06", "Turnamen Merdeka", 30000000, 500000, 45000);
+    catatKampanyeEndorsement(T, LK, LB, LR, "KR01", "BR04", "OOTD Lebaran 2026", 18000000, 200000, 26000);
 }

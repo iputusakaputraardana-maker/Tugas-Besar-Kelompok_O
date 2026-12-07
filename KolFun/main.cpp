@@ -1,20 +1,29 @@
 #include "interface.h"
-#include "dummy.h"
+#include <ctime>
 
-int main()
-/* I.S. program mulai dijalankan
-   F.S. data dummy dimuat dan menu utama dijalankan */
-{
-    ListKreator LK = {};
-    ListBrand LB = {};
+int main() {
+    // Menginisialisasi seed random agar ID kampanye BST selalu acak setiap dijalankan
+    srand(time(0));
 
+    // Deklarasi struktur data utama (tanpa variabel global)
+    ListKreator LK;
+    ListBrand LB;
+    ListKerjaSama LR;
+    BST T;
+
+    // Inisialisasi struktur data kosong
     createListKreator(LK);
     createListBrand(LB);
+    createListKerjaSama(LR);
+    createBST(T);
 
-    dummyKreator(LK);
-    dummyBrand(LB);
-    dummyKerjasama(LK, LB);
+    // Otomatis mengisi data awal (Parent, Child, Relasi, BST) begitu program dijalankan
+    cout << "Memuat data awal sistem Kol.fun..." << endl;
+    loadDummyData(LK, LB, LR, T);
+    cout << "Data awal siap digunakan!" << endl;
 
-    menu(LK, LB);
+    // Masuk ke navigasi menu utama
+    menuUtama(LK, LB, LR, T);
+
     return 0;
 }

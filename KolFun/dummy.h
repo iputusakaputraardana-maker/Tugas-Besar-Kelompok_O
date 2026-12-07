@@ -1,17 +1,9 @@
-#ifndef DUMMY_H_INCLUDED
-#define DUMMY_H_INCLUDED
-#include "MLL-02/header/kreator_103012500063.h"
-using namespace std;
+#ifndef DUMMY_H
+#define DUMMY_H
 
-void dummyKreator(ListKreator &LK);
-/* I.S. list kreator sudah dibuat (kosong)
-   F.S. list kreator terisi 5 data kreator dummy */
+#include "Bonus/header/bonus.h"
 
-void dummyBrand(ListBrand &LB);
-/* I.S. list brand sudah dibuat (kosong)
-   F.S. list brand terisi 5 data brand dummy */
+// Mengisi minimal 5 Parent, 5 Child, 10 Relasi, dan data awal BST secara otomatis
+void loadDummyData(ListKreator &LK, ListBrand &LB, ListKerjaSama &LR, BST &T);
 
-void dummyKerjasama(ListKreator &LK, ListBrand &LB);
-/* I.S. list kreator dan list brand sudah terisi data dummy
-   F.S. 10 relasi kerja sama dummy terhubung antara kreator dan brand */
-#endif // DUMMY_H_INCLUDED
+#endif

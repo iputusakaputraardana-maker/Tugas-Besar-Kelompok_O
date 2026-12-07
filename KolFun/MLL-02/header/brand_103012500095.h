@@ -1,43 +1,43 @@
-#ifndef BRAND_H_INCLUDED
-#define BRAND_H_INCLUDED
+#ifndef BRAND_103012500095_H
+#define BRAND_103012500095_H
 
 #include <iostream>
 #include <string>
 using namespace std;
 
-
-struct Brand {
-    int idBrand;
+// Struct untuk menyimpan atribut data Brand (Child)
+struct InfotypeBrand {
+    string idBrand;
     string namaBrand;
     string kategoriProduk;
 };
 
-typedef Brand infotypeBrand;
-typedef struct elmBrand *adrBrand;
+typedef struct ElmBrand *adrBrand;
 
-struct elmBrand {
-    infotypeBrand info;
+// Elemen DLL Child: memiliki pointer dua arah (next dan prev)
+struct ElmBrand {
+    InfotypeBrand info;
     adrBrand next;
     adrBrand prev;
 };
 
+// List Child DLL: menyimpan pointer ujung awal (first) dan ujung akhir (last)
 struct ListBrand {
     adrBrand first;
     adrBrand last;
 };
 
+// Deklarasi Primitif DLL Child (Brand)
 void createListBrand(ListBrand &L);
 bool isEmptyBrand(ListBrand L);
-adrBrand createElmBrand(infotypeBrand x);
+adrBrand allocateBrand(InfotypeBrand data);
 void insertFirstBrand(ListBrand &L, adrBrand P);
 void insertLastBrand(ListBrand &L, adrBrand P);
 void insertAfterBrand(ListBrand &L, adrBrand Prec, adrBrand P);
 void deleteFirstBrand(ListBrand &L, adrBrand &P);
 void deleteLastBrand(ListBrand &L, adrBrand &P);
 void deleteAfterBrand(ListBrand &L, adrBrand Prec, adrBrand &P);
-void deleteBrandById(ListBrand &L, int idBrand, adrBrand &P); 
-adrBrand findBrand(ListBrand L, int idBrand);
-int countBrand(ListBrand L);
+adrBrand findBrand(ListBrand L, string idBrand);
 void showAllBrand(ListBrand L);
 
-#endif // BRAND_H_INCLUDED
+#endif

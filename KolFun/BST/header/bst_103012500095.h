@@ -1,56 +1,51 @@
-#ifndef BST_H_INCLUDED
-#define BST_H_INCLUDED
-#include <string>
-#include <iostream>
+#ifndef BST_103012500095_H
+#define BST_103012500095_H
 
+#include <iostream>
+#include <string>
 using namespace std;
 
-struct Kampanye{
-    int idKampanye;
-    int idKreator;
-    int idBrand;
+// Struct untuk menyimpan data Kampanye Endorsement
+struct InfotypeKampanye {
+    int idKampanye; // Key utama BST (angka unik & acak)
+    string idKreator;
+    string idBrand;
     string namaKampanye;
-    int biaya;
+    double biaya;
     int jumlahTayangan;
     int jumlahInteraksi;
 };
 
-typedef Kampanye infotypeBST; 
-typedef  struct elmBST *adrBST;   // variabel alias untuk pointer
+typedef struct ElmNode *adrNode;
 
-// kerangka dari elemen node
-struct elmBST {
-    infotypeBST info;
-    adrBST left;
-    adrBST right;
+// Elemen Node BST: memiliki cabang anak kiri (left) dan kanan (right)
+struct ElmNode {
+    InfotypeKampanye info;
+    adrNode left;
+    adrNode right;
 };
 
-// kerangka dari BST
+// Struktur Pohon BST: menyimpan pointer akar (root)
 struct BST {
-    adrBST root;
+    adrNode root;
 };
 
-void createBST(adrBST &root);
-bool isEmptyBST(adrBST root);
-adrBST createNodeBST(infotypeBST x);
+// Deklarasi Primitif Dasar BST
+void createBST(BST &T);
+bool isEmptyBST(BST T);
+adrNode allocateNode(InfotypeKampanye data);
+void insertNodeBST(adrNode &root, adrNode P);
+adrNode searchNodeBST(adrNode root, int idKampanye);
+adrNode findMinNode(adrNode root);
+adrNode findMaxNode(adrNode root);
+void deleteNodeBST(adrNode &root, int idKampanye);
 
-// sisipkan node ke BST berdasarkan idKampanye (kalau id sudah ada, node tidak disisipkan)
-adrBST insertBST(adrBST root, adrBST P);
-adrBST findBST(adrBST root, int idKampanye);
-int countKampanye(adrBST root);
+// Deklarasi Traversal & Analisis Pohon
+void printKampanyeDetail(InfotypeKampanye info);
+void inOrder(adrNode root);
+void preOrder(adrNode root);
+void postOrder(adrNode root);
+int heightBST(adrNode root);
+int countNodesBST(adrNode root);
 
-// engagement rate (%) = jumlahInteraksi / jumlahTayangan * 100
-double hitungEngagementRate(Kampanye k);
-
-// Catat kampanye baru, hanya jika kreator & brand sudah punya kerja sama (cek di MLL).
-// return: 0 = berhasil
-//         1 = id kampanye sudah dipakai
-//         2 = kreator & brand belum terdaftar kerja sama
-//         3 = data tidak valid (tayangan <= 0, interaksi < 0, atau biaya < 0)
-int tambahKampanye(adrBST &root, ListKreator LK, Kampanye k);
-
-void showKampanye(adrBST P, ListKreator LK);
-void showAllKampanye(adrBST root, ListKreator LK);                      // inorder (id naik)
-int showKampanyeByKreator(adrBST root, ListKreator LK, int idKreator);  // return jumlah yg ditampilkan
-int showKampanyeByBrand(adrBST root, ListKreator LK, int idBrand);
-#endif // NILAIBST_H_INCLUDED
+#endif

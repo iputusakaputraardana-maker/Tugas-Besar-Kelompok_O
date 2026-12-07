@@ -1,23 +1,20 @@
-#ifndef SARA_H_INCLUDED
-#define SARA_H_INCLUDED
-#include "../../MLL-01/header/krs.h"
-#include "../../MLL-01/header/mahasiswa.h"
-#include "../../BST/header/nilaiBST.h"
+#ifndef BONUS_H
+#define BONUS_H
 
-void bonus1(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. -
-   F.S. Menampilkan mahasiswa dengan IPS tertinggi pada suatu semester.
-*/
+#include "../../Khusus/header/khusus.h"
 
-void bonus2(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. -
-   F.S. Menampilkan mata kuliah dengan jumlah mahasiswa terbanyak.
-*/
+// Fungsi bantu rekursif untuk agregasi data per Brand dari BST
+int countKampanyeByBrand(adrNode root, string idBrand);
+double sumBiayaByBrand(adrNode root, string idBrand);
 
-void bonus3(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. -
-   F.S. Menampilkan transkrip nilai mahasiswa dari seluruh semester.
-*/
+// 1. Menampilkan informasi brand dengan endorsement/kampanye terbanyak
+void tampilkanBrandKampanyeTerbanyak(adrNode root, ListBrand LB);
 
+// 2. Menampilkan brand dengan biaya endorsement/kampanye tertinggi
+void tampilkanBrandBiayaTertinggi(adrNode root, ListBrand LB);
 
-#endif // SARA_H_INCLUDED
+// 3. Menampilkan riwayat kampanye berdasarkan brand
+void printRiwayatByBrandHelper(adrNode root, string idBrand, int &foundCount);
+void tampilkanRiwayatKampanyeBrand(adrNode root, ListBrand LB, string idBrand);
+
+#endif
