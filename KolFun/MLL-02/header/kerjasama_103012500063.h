@@ -4,7 +4,6 @@
 #include "kreator_103012500063.h"
 #include "brand_103012500095.h"
 
-// Struct untuk menyimpan detail kontrak kerja sama
 struct InfotypeKerjaSama {
     string tanggalMulai;
     string tanggalSelesai;
@@ -13,8 +12,6 @@ struct InfotypeKerjaSama {
 
 typedef struct ElmKerjaSama *adrKerjaSama;
 
-// Elemen DLL Relasi MLL-02:
-// Menyimpan pointer ke Parent (valParent), pointer ke Child (valChild), serta next & prev
 struct ElmKerjaSama {
     InfotypeKerjaSama info;
     adrKreator valParent;
@@ -23,13 +20,12 @@ struct ElmKerjaSama {
     adrKerjaSama prev;
 };
 
-// List Relasi DLL
 struct ListKerjaSama {
     adrKerjaSama first;
     adrKerjaSama last;
 };
 
-// Deklarasi Primitif DLL Relasi
+// 10 Primitif Dasar DLL Relasi
 void createListKerjaSama(ListKerjaSama &L);
 bool isEmptyKerjaSama(ListKerjaSama L);
 adrKerjaSama allocateKerjaSama(adrKreator K, adrBrand B, InfotypeKerjaSama data);
@@ -40,8 +36,9 @@ void deleteFirstKerjaSama(ListKerjaSama &L, adrKerjaSama &R);
 void deleteLastKerjaSama(ListKerjaSama &L, adrKerjaSama &R);
 void deleteAfterKerjaSama(ListKerjaSama &L, adrKerjaSama Prec, adrKerjaSama &R);
 adrKerjaSama findKerjaSama(ListKerjaSama L, string idKreator, string idBrand);
+void showAllKerjaSama(ListKerjaSama L);
 
-// Deklarasi Fungsionalitas Relasi MLL-02
+// Fungsionalitas Relasi MLL-02
 void showRelasiByParent(ListKerjaSama LR, string idKreator);
 void showRelasiByChild(ListKerjaSama LR, string idBrand);
 void showAllRelasiByParentOrder(ListKreator LK, ListKerjaSama LR);

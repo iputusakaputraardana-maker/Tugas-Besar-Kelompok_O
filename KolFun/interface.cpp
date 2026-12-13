@@ -158,6 +158,8 @@ void menuMLL(ListKreator &LK, ListBrand &LB, ListKerjaSama &LR) {
             showAllKreator(LK);
             cout << "\n--- DAFTAR BRAND (CHILD - DLL) ---" << endl;
             showAllBrand(LB);
+            cout << "\n--- DAFTAR SEMUA RELASI KERJA SAMA (DLL) ---" << endl;
+            showAllKerjaSama(LR);
         } else if (pilih == 9) {
             string idK; cout << "Masukkan ID Kreator: "; cin >> idK;
             showRelasiByParent(LR, idK);
@@ -193,7 +195,7 @@ void menuMLL(ListKreator &LK, ListBrand &LB, ListKerjaSama &LR) {
 
 void menuBST(BST &T) {
     /* I.S. BST T terdefinisi
-       F.S. Menampilkan dan menjalankan seluruh fungsionalitas umum BST */
+       F.S. Menampilkan dan menjalankan fungsionalitas BST (Cari, Hapus, Traversal) */
     int pilih;
     while (true) {
         clearScreen();
@@ -202,7 +204,6 @@ void menuBST(BST &T) {
         cout << "1. Cari Kampanye berdasarkan ID Kampanye\n";
         cout << "2. Hapus Kampanye berdasarkan ID Kampanye\n";
         cout << "3. Tampilkan Traversal (In-Order, Pre-Order, Post-Order)\n";
-        cout << "4. Tampilkan Min Key, Max Key, Tinggi Pohon, & Jumlah Node\n";
         cout << "0. Kembali ke Menu Utama\n";
         cout << "Pilihan: ";
         cin >> pilih;
@@ -239,72 +240,6 @@ void menuBST(BST &T) {
                 cout << "\n--- POST-ORDER TRAVERSAL ---" << endl;
                 postOrder(T.root);
             }
-        } else if (pilih == 4) {
-            if (isEmptyBST(T)) {
-                cout << "Tree kampanye masih kosong." << endl;
-            } else {
-                adrNode minN = findMinNode(T.root);
-                adrNode maxN = findMaxNode(T.root);
-                cout << "ID Kampanye Minimum : " << minN->info.idKampanye << " (" << minN->info.namaKampanye << ")" << endl;
-                cout << "ID Kampanye Maksimum: " << maxN->info.idKampanye << " (" << maxN->info.namaKampanye << ")" << endl;
-                cout << "Tinggi Pohon (Height): " << heightBST(T.root) << endl;
-                cout << "Jumlah Node Kampanye : " << countNodesBST(T.root) << endl;
-            }
-        }
-    }
-}
-
-void menuKhususDanBonus(ListKreator &LK, ListBrand &LB, ListKerjaSama &LR, BST &T) {
-    /* I.S. LK, LB, LR, dan T terdefinisi
-       F.S. Menampilkan dan menjalankan fungsionalitas khusus & bonus Topik 5 */
-    int pilih;
-    while (true) {
-        clearScreen();
-        cout << "     MENU FUNGSIONALITAS KHUSUS & BONUS (KOL.FUN)     \n";
-        cout << "======================================================\n";
-        cout << "[Fungsional Khusus]\n";
-        cout << "1. Catat Kampanye Endorsement Baru (Auto ID Acak BST)\n";
-        cout << "2. Hitung & Tampilkan Engagement Rate Semua Kampanye\n";
-        cout << "3. Tampilkan Kreator & Brand Performa Kampanye Terbaik\n";
-        cout << "[Fungsional Bonus]\n";
-        cout << "4. Tampilkan Brand dengan Kampanye Terbanyak\n";
-        cout << "5. Tampilkan Brand dengan Biaya Endorsement Tertinggi\n";
-        cout << "6. Tampilkan Riwayat Kampanye berdasarkan ID Brand\n";
-        cout << "0. Kembali ke Menu Utama\n";
-        cout << "Pilihan: ";
-        cin >> pilih;
-
-        if (pilih == 0) {
-            return;
-        } else if (pilih == 1) {
-            string idK, idB, namaK;
-            double biaya;
-            int views, interaksi;
-            cout << "ID Kreator terdaftar : "; cin >> idK;
-            cout << "ID Brand terdaftar   : "; cin >> idB;
-            cin.ignore();
-            cout << "Nama Kampanye        : "; getline(cin, namaK);
-            cout << "Biaya Endorsement    : "; cin >> biaya;
-            cout << "Jumlah Tayangan      : "; cin >> views;
-            cout << "Jumlah Interaksi     : "; cin >> interaksi;
-            catatKampanyeEndorsement(T, LK, LB, LR, idK, idB, namaK, biaya, views, interaksi);
-        } else if (pilih == 2) {
-            if (isEmptyBST(T)) {
-                cout << "Belum ada data kampanye." << endl;
-            } else {
-                cout << "=== ENGAGEMENT RATE SETIAP KAMPANYE ===" << endl;
-                tampilkanEngagementRateSemua(T.root);
-            }
-        } else if (pilih == 3) {
-            tampilkanPerformaTerbaik(T.root, LK, LB);
-        } else if (pilih == 4) {
-            tampilkanBrandKampanyeTerbanyak(T.root, LB);
-        } else if (pilih == 5) {
-            tampilkanBrandBiayaTertinggi(T.root, LB);
-        } else if (pilih == 6) {
-            string idB;
-            cout << "Masukkan ID Brand: "; cin >> idB;
-            tampilkanRiwayatKampanyeBrand(T.root, LB, idB);
         }
     }
 }
@@ -334,6 +269,57 @@ void menuUtama(ListKreator &LK, ListBrand &LB, ListKerjaSama &LR, BST &T) {
             menuBST(T);
         } else if (pilih == 3) {
             menuKhususDanBonus(LK, LB, LR, T);
+        }
+    }
+}
+
+void menuKhususDanBonus(ListKreator &LK, ListBrand &LB, ListKerjaSama &LR, BST &T) {
+    /* I.S. LK, LB, LR, dan BST T terdefinisi
+       F.S. Menampilkan dan menjalankan Fungsionalitas Khusus & Bonus Topik 5 */
+    int pilih;
+    while (true) {
+        clearScreen();
+        cout << "     MENU FUNGSIONALITAS KHUSUS & BONUS TOPIK 5       \n";
+        cout << "======================================================\n";
+        cout << "--- FUNGSIONALITAS KHUSUS ---\n";
+        cout << "1. Catat Kampanye Endorsement Baru (Auto ID Acak BST)\n";
+        cout << "2. Hitung & Tampilkan Engagement Rate Semua Kampanye\n";
+        cout << "3. Tampilkan Kreator & Brand Performa Kampanye Terbaik\n";
+        cout << "--- FUNGSIONALITAS BONUS ---\n";
+        cout << "4. Tampilkan Brand dengan Kampanye Terbanyak\n";
+        cout << "5. Tampilkan Brand dengan Biaya Endorsement Tertinggi\n";
+        cout << "6. Tampilkan Riwayat Kampanye berdasarkan ID Brand\n";
+        cout << "0. Kembali ke Menu Utama\n";
+        cout << "Pilihan: ";
+        cin >> pilih;
+
+        if (pilih == 0) {
+            return;
+        } else if (pilih == 1) {
+            string idK, idB, namaKmp;
+            double biaya;
+            int views, interaksi;
+            cout << "ID Kreator terdaftar: "; cin >> idK;
+            cout << "ID Brand terdaftar: "; cin >> idB;
+            cin.ignore();
+            cout << "Nama Kampanye: "; getline(cin, namaKmp);
+            cout << "Biaya Endorsement: "; cin >> biaya;
+            cout << "Jumlah Tayangan: "; cin >> views;
+            cout << "Jumlah Interaksi: "; cin >> interaksi;
+            catatKampanyeEndorsement(T, LK, LB, LR, idK, idB, namaKmp, biaya, views, interaksi);
+        } else if (pilih == 2) {
+            cout << "--- ENGAGEMENT RATE SELURUH KAMPANYE ---" << endl;
+            tampilkanEngagementRateSemua(T.root);
+        } else if (pilih == 3) {
+            tampilkanPerformaTerbaik(T.root, LK, LB);
+        } else if (pilih == 4) {
+            tampilkanBrandKampanyeTerbanyak(T.root, LB);
+        } else if (pilih == 5) {
+            tampilkanBrandBiayaTertinggi(T.root, LB);
+        } else if (pilih == 6) {
+            string idB;
+            cout << "Masukkan ID Brand: "; cin >> idB;
+            tampilkanRiwayatKampanyeBrand(T.root, LB, idB);
         }
     }
 }

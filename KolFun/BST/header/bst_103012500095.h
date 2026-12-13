@@ -36,16 +36,13 @@ bool isEmptyBST(BST T);
 adrNode allocateNode(InfotypeKampanye data);
 void insertNodeBST(adrNode &root, adrNode P);
 adrNode searchNodeBST(adrNode root, int idKampanye);
-adrNode findMinNode(adrNode root);
-adrNode findMaxNode(adrNode root);
+adrNode findMinNode(adrNode root); // Dipakai internal oleh deleteNodeBST (in-order successor)
 void deleteNodeBST(adrNode &root, int idKampanye);
 
-// Deklarasi Traversal & Analisis Pohon
+// Deklarasi Traversal BST
 void printKampanyeDetail(InfotypeKampanye info);
 void inOrder(adrNode root);
 void preOrder(adrNode root);
 void postOrder(adrNode root);
-int heightBST(adrNode root);
-int countNodesBST(adrNode root);
 
 #endif
